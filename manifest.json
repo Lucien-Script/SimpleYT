@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "SimpleYT",
+  "version": "1.1.1",
+  "description": "Live icons, diagrams and drawings beside YouTube videos, in sync with what is being said, second by second.",
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_title": "Toggle SimpleYT" },
+  "options_page": "options.html",
+  "permissions": ["storage", "unlimitedStorage"],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.anthropic.com/*",
+    "https://api.meta.ai/*"
+  ],
+  "optional_host_permissions": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"],
+  "background": { "service_worker": "background.js" },
+  "commands": {
+    "toggle-panel": {
+      "suggested_key": { "default": "Alt+Shift+V" },
+      "description": "Show / hide the SimpleYT panel"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["page-bridge.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["renderer.js", "transcript.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

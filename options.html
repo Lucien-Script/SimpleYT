@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>SimpleYT settings</title>
+<style>
+  body{font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif;background:#11131a;color:#e6e9f2;margin:0;padding:32px}
+  main{max-width:560px;margin:auto}
+  h1{font-size:20px;margin:0 0 4px} p.sub{color:#8b93a7;margin:0 0 24px}
+  fieldset{border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 16px;margin:0 0 16px}
+  legend{padding:0 6px;color:#8b93a7}
+  label{display:block;margin:10px 0 4px;color:#c9d1e4}
+  input,select{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:#1a1d27;color:#fff;font:inherit}
+  input[type=checkbox]{width:auto;margin-right:8px}
+  .row{display:flex;gap:12px}.row>div{flex:1}
+  .prov{display:none}.prov.on{display:block}
+  button{padding:9px 18px;border:0;border-radius:8px;background:#7aa2f7;color:#11131a;font-weight:650;cursor:pointer}
+  #saved{margin-left:10px;color:#9ece6a}
+  small{color:#8b93a7;display:block;margin-top:4px}
+  a{color:#7aa2f7}
+</style>
+</head>
+<body>
+<main>
+  <h1>SimpleYT</h1>
+  <p class="sub">YouTube, made simple. Toggle with the toolbar icon or Alt+Shift+V.</p>
+
+  <fieldset>
+    <legend>Model</legend>
+    <label for="provider">Provider</label>
+    <select id="provider">
+      <option value="meta">Meta Muse Ember (default, cheapest)</option>
+      <option value="gemini">Google Gemini</option>
+      <option value="anthropic">Anthropic Claude</option>
+      <option value="openai">OpenAI-compatible (OpenAI, OpenRouter, local…)</option>
+    </select>
+
+    <div class="prov" data-p="gemini">
+      <label>Gemini API key</label><input id="key_gemini" type="password" autocomplete="off">
+      <small>No key yet? Create one for free at <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener">aistudio.google.com/api-keys</a>, then paste it here.</small>
+      <label>Model</label><input id="model_gemini">
+      <label for="effort_gemini">Effort (thinking level)</label>
+      <select id="effort_gemini">
+        <option value="low">Low (default, fast)</option>
+        <option value="minimal">Minimal (fastest, not every model supports it)</option>
+        <option value="medium">Medium (smarter, slower)</option>
+        <option value="high">High (best diagrams, slowest)</option>
+        <option value="model">Model default</option>
+      </select>
+      <small>More effort gives better diagrams but the first visuals take longer to appear. If a model refuses a level, SimpleYT falls back to the model's default.</small>
+    </div>
+    <div class="prov" data-p="anthropic">
+      <label>Anthropic API key</label><input id="key_anthropic" type="password" autocomplete="off">
+      <label>Model</label><input id="model_anthropic">
+    </div>
+    <div class="prov" data-p="meta">
+      <label>Meta Model API key</label><input id="key_meta" type="password" autocomplete="off">
+      <small>No key yet? Create one at <a href="https://dev.meta.ai/" target="_blank" rel="noopener">dev.meta.ai</a> (API keys tab), then paste it here.</small>
+      <label>Model</label><input id="model_meta">
+      <label for="effort_meta">Effort (reasoning)</label>
+      <select id="effort_meta">
+        <option value="low">Low (default, fast)</option>
+        <option value="minimal">Minimal (fastest)</option>
+        <option value="medium">Medium (smarter, slower)</option>
+        <option value="high">High (best diagrams, slowest)</option>
+        <option value="model">Model default</option>
+      </select>
+      <small>Muse Ember is a small, very cheap Meta model. Also on OpenRouter, free but rate-limited: pick "OpenAI-compatible" with base URL https://openrouter.ai/api/v1 and model meta/muse-ember-1.1:free.</small>
+    </div>
+    <div class="prov" data-p="openai">
+      <label>Base URL</label><input id="openaiBase" placeholder="https://api.openai.com/v1">
+      <label>API key <small>(optional for local servers)</small></label><input id="key_openai" type="password" autocomplete="off">
+      <label>Model</label><input id="model_openai" placeholder="model id">
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Visuals</legend>
+    <label for="labelLanguage">Language of titles and labels</label>
+    <select id="labelLanguage">
+      <option>English</option>
+      <option>French</option>
+      <option>Spanish</option>
+      <option>German</option>
+      <option>Italian</option>
+      <option>Portuguese</option>
+      <option>Dutch</option>
+      <option>Polish</option>
+      <option>Turkish</option>
+      <option>Russian</option>
+      <option>Arabic</option>
+      <option>Hindi</option>
+      <option>Chinese</option>
+      <option>Japanese</option>
+      <option>Korean</option>
+      <option value="auto">Same as the video</option>
+    </select>
+    <label for="visualStyle">Drawing freedom</label>
+    <select id="visualStyle">
+      <option value="mixed">Mixed (default): the model picks a diagram or draws its own picture</option>
+      <option value="free">Free: the model draws most scenes itself</option>
+      <option value="classic">Classic: fixed diagram layouts only (cheapest)</option>
+    </select>
+    <small>Own drawings use more output tokens and look better with a stronger model or more effort.</small>
+    <div class="row">
+      <div><label for="chunkSec">Transcript slice per request (s)</label><input id="chunkSec" type="number" min="60" max="600" step="30"></div>
+      <div><label for="lookaheadMin">Prepare ahead of playhead (min)</label><input id="lookaheadMin" type="number" min="2" max="240"></div>
+    </div>
+    <small>Visuals are generated slice by slice, starting where you are in the video, and cached per video.</small>
+    <label><input id="autoOpen" type="checkbox">Open the panel automatically on every video</label>
+  </fieldset>
+
+  <button id="save">Save</button> <button id="test" style="background:#2a2f3f;color:#e6e9f2">Test connection</button><span id="saved"></span>
+  <pre id="testout" style="white-space:pre-wrap;color:#a9b1c6;font-size:12px"></pre>
+</main>
+<script src="options.js"></script>
+</body>
+</html>
